@@ -130,6 +130,8 @@ return [
         'working_title' => 'How we work',
         'working_body' => 'A small team with no layer in between: the people who build your project are the ones in the room. That saves a translation step and makes commitments binding.',
         'learning_body' => 'Training and knowledge transfer are part of how we work. We pass knowledge around the team rather than leaving it with individuals – which keeps projects independent of any single person and keeps us learning.',
+        'printer_role' => 'Works in layers',
+        'printer_done' => 'Done',
     ],
     'contact' => [
         'header' => 'Got an idea, a project, or simply a question? Tell us about it – we\'ll listen and get back to you right away.',

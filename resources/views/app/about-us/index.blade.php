@@ -20,6 +20,7 @@
                             :icons="$contact->icons"
                             :image="$contact->image"/>
                 @endforeach
+                <x-card.printer-card name="BamBu X2D" :role="__('components.team.printer_role')"/>
             </x-layout.grid>
         @endif
     </x-layout.section>

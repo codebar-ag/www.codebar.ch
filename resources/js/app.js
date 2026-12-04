@@ -11,6 +11,7 @@ import { languageSuggestion } from './language-suggestion'
 import { markdownEditor } from './markdown-editor'
 import { navigation } from './navigation'
 import { odooPricing } from './odoo-pricing'
+import { printerCard } from './printer-card'
 import { readingProgress } from './reading-progress'
 import { tableOfContents } from './table-of-contents'
 import { toast } from './toast'
@@ -42,6 +43,8 @@ Alpine.data('languageSuggestion', languageSuggestion)
 Alpine.data('navigation', navigation)
 
 Alpine.data('odooPricing', odooPricing)
+
+Alpine.data('printerCard', printerCard)
 
 Alpine.data('readingProgress', readingProgress)
 

@@ -7,6 +7,7 @@ use App\Models\AiModel;
 use App\Models\AiModelDailyUsage;
 
 use function Pest\Laravel\get;
+use function Pest\Laravel\travelTo;
 
 beforeEach(function () {
     $qwen = AiModel::create([
@@ -104,6 +105,8 @@ it('ignores unknown filter values', function () {
 })->group('llm-analytics');
 
 it('paginates the periods', function () {
+    travelTo('2026-06-15');
+
     collect(range(7, 12))->each(fn (int $month) => AiModelDailyUsage::factory()->create([
         'date' => sprintf('2026-%02d-01', $month),
         'model' => 'qwen3.6:35b',
