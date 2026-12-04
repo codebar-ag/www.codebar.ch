@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BamBu X2D · Team drucken</title>
+<link rel="stylesheet" href="core.css">
+<style>
+.person .pc-img::after{content:'';position:absolute;inset:0;background:var(--brand);mix-blend-mode:color;clip-path:inset(var(--t,100%) 0 0 0)}
+.person .pc-img::before{content:'';position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,transparent 1px 4px);clip-path:inset(var(--t,100%) 0 0 0)}
+.person .nz{position:absolute;left:0;right:0;top:var(--t,100%);z-index:2;height:2px;background:var(--brand);opacity:0}
+.person.busy .nz{opacity:1}
+.person .nz::after{content:'';position:absolute;top:-8px;left:var(--x,50%);width:10px;height:8px;margin-left:-5px;background:var(--g900);clip-path:polygon(0 0,100% 0,50% 100%)}
+.tp{align-self:flex-start;margin-top:.6rem;border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:var(--pill);font-size:.8125rem;padding:.15rem .65rem;cursor:pointer}
+.tp:hover{background:var(--brand);color:#fff}
+.tp:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<script src="core.js"></script>
+<script>
+(() => {
+    const { links, people, role, baseRole } = TB
+    links.outerHTML = '<button class="tp" id="tp">Team drucken</button>'
+    const btn = document.getElementById('tp')
+    people.forEach(p => p.querySelector('.pc-img').insertAdjacentHTML('beforeend', '<i class="nz"></i>'))
+    let printed = false
+
+    const one = el => new Promise(done => {
+        const box = el.querySelector('.pc-img')
+        const layers = 32, dur = 1300, t0 = performance.now()
+        el.classList.add('busy')
+        const step = now => {
+            const p = Math.max(0, Math.min(1, (now - t0) / dur))
+            box.style.setProperty('--t', `${100 - Math.ceil(p * layers) / layers * 100}%`)
+            box.style.setProperty('--x', `${50 + 42 * Math.sin(now / 60)}%`)
+            if (p < 1) return requestAnimationFrame(step)
+            el.classList.remove('busy')
+            done()
+        }
+        requestAnimationFrame(step)
+    })
+
+    const run = async () => {
+        if (btn.disabled) return
+        if (printed) {
+            people.forEach(p => p.querySelector('.pc-img').style.setProperty('--t', '100%'))
+            printed = false
+            btn.textContent = 'Team drucken'
+            role.textContent = baseRole
+            return
+        }
+        btn.disabled = true
+        for (const [i, p] of people.entries()) {
+            role.textContent = `Druckt Teammitglied ${i + 1}/${people.length} · Massstab 1:10`
+            await one(p)
+        }
+        role.textContent = `${people.length} Kolleginnen und Kollegen gedruckt. Stützstruktur bitte selbst entfernen.`
+        printed = true
+        btn.disabled = false
+        btn.textContent = 'Zurücksetzen'
+    }
+
+    btn.addEventListener('click', run)
+    TB.how('Auf «Team drucken» klicken: Der X2D druckt alle Porträts der Reihe nach in Hausfarbe nach.', run)
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BamBu X2D · Schiffchen-Regen</title>
+<link rel="stylesheet" href="core.css">
+<style>
+#x2d-img{cursor:pointer}
+.cnt{position:absolute;right:.35rem;top:.35rem;background:var(--brand);color:#fff;font-size:.6875rem;line-height:1.5;border-radius:1rem;padding:0 .45rem;opacity:0;transition:.2s;pointer-events:none}
+.cnt.on{opacity:1}
+.boat{position:fixed;top:-70px;left:var(--l);z-index:40;width:var(--s);pointer-events:none;animation:fall var(--d) cubic-bezier(.4,0,.9,.6) var(--dl) forwards}
+@keyframes fall{to{transform:translateY(calc(100vh + 140px)) rotate(var(--r))}}
+</style>
+</head>
+<body>
+<script src="core.js"></script>
+<script>
+(() => {
+    const { img, role, baseRole } = TB
+    const colors = ['#500472', '#c2410c', '#047857', '#1d4ed8', '#be123c', '#a16207']
+    const boat = c => `<svg viewBox="0 0 48 40" aria-hidden="true"><rect x="27" y="2" width="6" height="9" rx="1" fill="${c}"/><rect x="15" y="9" width="18" height="13" rx="2" fill="${c}"/><rect x="19" y="12" width="6" height="6" rx="1" fill="#fff" opacity=".7"/><path d="M1 21h46l-7 15a3 3 0 0 1-3 2H11a3 3 0 0 1-3-2z" fill="${c}"/><path d="M4 26h40M7 31h34" stroke="#fff" stroke-opacity=".3"/></svg>`
+    const cnt = document.createElement('span')
+    cnt.className = 'cnt'
+    img.append(cnt)
+    let clicks = 0, reset
+
+    const rain = () => {
+        const n = 36
+        for (let i = 0; i < n; i++) {
+            const b = document.createElement('div')
+            b.className = 'boat'
+            b.style.cssText = `--l:${Math.random() * 96}vw;--s:${26 + Math.random() * 34}px;--d:${1.8 + Math.random() * 1.8}s;--dl:${Math.random() * 1.4}s;--r:${(Math.random() - .5) * 540}deg`
+            b.innerHTML = boat(colors[i % colors.length])
+            b.addEventListener('animationend', () => b.remove())
+            document.body.append(b)
+        }
+        role.textContent = `${n} Testschiffchen gedruckt. Alle schwimmen.`
+        setTimeout(() => { role.textContent = baseRole }, 4500)
+    }
+
+    img.addEventListener('click', () => {
+        clicks++
+        clearTimeout(reset)
+        if (clicks >= 3) { clicks = 0; cnt.classList.remove('on'); return rain() }
+        cnt.textContent = `noch ${3 - clicks}×`
+        cnt.classList.add('on')
+        reset = setTimeout(() => { clicks = 0; cnt.classList.remove('on') }, 1600)
+    })
+
+    TB.how('Dreimal schnell auf das Porträt des X2D klicken: Es regnet Testdrucke in allen Filamentfarben.', rain)
+})()
+</script>
+</body>
+</html>

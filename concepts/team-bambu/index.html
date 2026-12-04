@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BamBu X2D · Neues Teammitglied</title>
+<link rel="stylesheet" href="core.css">
+<style>
+.ov{padding:3rem 0 0}
+.ov h2{font-size:1.5rem;font-weight:700;color:var(--g900);margin:0 0 .5rem}
+.ov>p{max-width:44rem;line-height:1.65;color:var(--g700);margin:0 0 1.5rem}
+.eggs{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem;padding:0;margin:0;list-style:none}
+.eggs a{display:block;height:100%;border:1px solid var(--g200);border-radius:var(--panel);padding:1rem 1.1rem;text-decoration:none;color:inherit;transition:.2s}
+.eggs a:hover{border-color:var(--brand);box-shadow:0 12px 24px -16px rgba(80,4,114,.5)}
+.eggs small{font:.75rem var(--mono);color:var(--brand)}
+.eggs b{display:block;margin:.2rem 0 .3rem;font-size:1rem;color:var(--g900)}
+.eggs span{font-size:.875rem;line-height:1.5;color:var(--g600)}
+</style>
+</head>
+<body>
+<script src="core.js"></script>
+<script>
+(() => {
+    document.querySelector('.foot').insertAdjacentHTML('beforebegin', `<section class="ov"><h2>Zehn Easter Eggs zur Auswahl</h2><p>Oben steht die Karte, wie sie ohne Zutun aussieht: ein Teammitglied wie alle anderen, einfach mit Bauplatte. Jede der zehn Seiten zeigt dieselbe Teamseite mit einem versteckten Extra.</p><ul class="eggs">${TB.VARIANTS.map(([f, t, d], i) => `<li><a href="${f}"><small>${String(i + 1).padStart(2, '0')}</small><b>${t}</b><span>${d}</span></a></li>`).join('')}</ul></section>`)
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BamBu X2D · Filamentwechsel</title>
+<link rel="stylesheet" href="core.css">
+<style>
+.sw{display:flex;gap:.55rem;margin-top:.65rem}
+.sw button{width:1.25rem;height:1.25rem;padding:0;border-radius:50%;border:2px solid #fff;background:var(--c);box-shadow:0 0 0 1px var(--g300);cursor:pointer;transition:box-shadow .2s,transform .2s}
+.sw button:hover{transform:scale(1.15)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--c)}
+.purge{position:fixed;top:0;left:0;right:0;z-index:70;height:5px;background:linear-gradient(90deg,var(--from),var(--to));transform:scaleX(0);transform-origin:left;pointer-events:none}
+.purge.go{animation:purge 1.3s ease-out}
+@keyframes purge{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.sec h2{position:relative;padding-left:.9rem}
+.sec h2::before{content:'';position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:2px;background:var(--brand);transition:background .6s}
+</style>
+</head>
+<body>
+<script src="core.js"></script>
+<script>
+(() => {
+    const { links, role } = TB
+    const colors = [['Violett', '#500472'], ['Orange', '#c2410c'], ['Grün', '#047857'], ['Blau', '#1d4ed8']]
+    links.outerHTML = `<div class="sw" role="group" aria-label="Filamentfarbe">${colors.map(([n, c], i) => `<button style="--c:${c}" aria-label="${n}" aria-pressed="${i === 0}"></button>`).join('')}</div>`
+    document.body.insertAdjacentHTML('beforeend', '<i class="purge"></i>')
+    const purge = document.querySelector('.purge')
+    const buttons = [...document.querySelectorAll('.sw button')]
+    const root = document.documentElement
+    let current = 0
+
+    const set = i => {
+        if (i === current) return
+        purge.style.setProperty('--from', colors[current][1])
+        purge.style.setProperty('--to', colors[i][1])
+        purge.classList.remove('go')
+        void purge.offsetWidth
+        purge.classList.add('go')
+        current = i
+        root.style.setProperty('--brand', colors[i][1])
+        buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i))
+        role.textContent = i === 0 ? 'Filament: Violett. Die Hausfarbe.' : `Filament: ${colors[i][0]}. Die ersten Zentimeter sind noch gemischt.`
+    }
+
+    role.textContent = 'Filament: Violett. Die Hausfarbe.'
+    buttons.forEach((b, i) => b.addEventListener('click', () => set(i)))
+    TB.how('Eine Filamentfarbe auf der Karte wählen: Logo, Akzente und der Druck im Porträt wechseln die Farbe. Ein Reload stellt die Hausfarbe wieder her.', () => set((current + 1) % colors.length))
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BamBu X2D · Schicht für Schicht</title>
+<link rel="stylesheet" href="core.css">
+<style>
+.nz{position:absolute;left:0;right:0;height:2px;background:var(--brand);opacity:0;pointer-events:none}
+.nz::after{content:'';position:absolute;top:-8px;left:var(--x,50%);width:10px;height:8px;margin-left:-5px;background:var(--g900);clip-path:polygon(0 0,100% 0,50% 100%)}
+</style>
+</head>
+<body>
+<script src="core.js"></script>
+<script>
+(() => {
+    const { img, role, baseRole, card } = TB
+    const svg = img.querySelector('svg')
+    const nz = document.createElement('i')
+    nz.className = 'nz'
+    img.append(nz)
+    let busy = false
+
+    const run = () => {
+        if (busy) return
+        busy = true
+        const layers = 24, dur = 3600, t0 = performance.now()
+        const step = now => {
+            const p = Math.max(0, Math.min(1, (now - t0) / dur))
+            const layer = Math.min(layers, Math.floor(p * layers) + 1)
+            const top = 100 - layer / layers * 100
+            svg.style.clipPath = `inset(${top}% 0 0 0)`
+            nz.style.opacity = p < 1 ? 1 : 0
+            nz.style.top = `calc(${top}% - 2px)`
+            nz.style.setProperty('--x', `${50 + 42 * Math.sin(now / 70)}%`)
+            role.textContent = p < 1 ? `Druckt sich gerade selbst · Schicht ${layer}/${layers}` : 'Fertig. Hält besser als das Original.'
+            if (p < 1) return requestAnimationFrame(step)
+            setTimeout(() => { role.textContent = baseRole; busy = false }, 2400)
+        }
+        requestAnimationFrame(step)
+    }
+
+    card.addEventListener('mouseenter', run)
+    TB.how('Karte des X2D mit der Maus überfahren: Das Porträt baut sich Schicht für Schicht neu auf.', run)
+})()
+</script>
+</body>
+</html>
