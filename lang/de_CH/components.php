@@ -130,6 +130,8 @@ return [
         'working_title' => 'Wie wir arbeiten',
         'working_body' => 'Ein kleines Team, keine Zwischenebene: Wer dein Projekt baut, sitzt auch im Gespräch. Das spart einen Übersetzungsschritt und macht Zusagen verbindlich.',
         'learning_body' => 'Ausbildung und Wissenstransfer gehören für uns dazu. Wir geben Wissen im Team weiter, statt es auf einzelnen Köpfen liegen zu lassen – das hält Projekte unabhängig von einzelnen Personen und uns als Team lernfähig.',
+        'printer_role' => 'Schichtarbeiter',
+        'printer_done' => 'Fertig',
     ],
     'contact' => [
         'header' => 'Du hast eine Idee, ein Projekt oder einfach eine Frage? Erzähl uns davon – wir hören zu und melden uns umgehend zurück.',

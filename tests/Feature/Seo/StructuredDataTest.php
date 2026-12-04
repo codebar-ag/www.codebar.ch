@@ -202,6 +202,18 @@ it('describes the team as people on the about page', function () {
         ->and(data_get($profile, 'mainEntity.0.name'))->not->toBeEmpty();
 })->group('seo', 'schema');
 
+it('shows the printer on the about page without listing it as a person', function () {
+    seed(ContactsTableSeeder::class);
+
+    $url = route('de-ch.about-us.index');
+
+    get($url)->assertOk()->assertSee('BamBu X2D')->assertSee('Schichtarbeiter');
+
+    $names = nodeList(data_get(schemaNode(schemaGraph($url), 'ProfilePage'), 'mainEntity'))->pluck('name');
+
+    expect($names)->not->toContain('BamBu X2D');
+})->group('seo', 'schema');
+
 it('describes what the company sells on the expertise page', function () {
     seed(ServicesTableSeeder::class);
 
